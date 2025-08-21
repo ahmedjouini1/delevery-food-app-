@@ -1,0 +1,326 @@
+.hero__section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+}
+
+.hero__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.gradient__orb1 {
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(240, 147, 251, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.gradient__orb2 {
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(79, 172, 254, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+.gradient__orb3 {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(254, 225, 64, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 10s ease-in-out infinite;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 1;
+}
+
+.row {
+  padding: 130px 0 50px 0;
+  max-width: 1200px;
+  position: relative;
+}
+
+.text__div {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-right: 10%;
+  color: white;
+}
+
+.hero__title {
+  font-weight: 800;
+  font-size: 3.5rem;
+  margin-bottom: 30px;
+}
+
+.orange__text {
+  background: linear-gradient(135deg, #ff6b35, #f7931e, #ffb347);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  text-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+  position: relative;
+}
+
+.orange__text::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6b35, #f7931e);
+  border-radius: 2px;
+  opacity: 0.7;
+  line-height: 1.2;
+  color: white;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  font-family: "Inter", sans-serif;
+}
+
+.hero__subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 40px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  font-weight: 400;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.button__wrapper {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.image__container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.food__image {
+  display: block;
+  margin-left: auto;
+  width: 87%;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+}
+
+.image__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+.number__properties {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2xl);
+  margin-top: var(--space-3xl);
+}
+
+.stat__item {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-xl);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.stat__item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+}
+
+.number__properties__digit {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: var(--warm-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.number__properties__text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.order_button {
+  color: var(--light);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.order_button:hover {
+  color: var(--light);
+  text-decoration: none;
+}
+
+/* Responsive Design */
+@media only screen and (min-width: 1400px) and (min-height: 900px) {
+  .row {
+    padding: 150px 0;
+  }
+  
+  .hero__title {
+    font-size: 4rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .text__div {
+    position: static;
+    transform: translateY(0%);
+    text-align: center;
+    padding-right: 0;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .food__image {
+    margin: auto;
+    width: 80%;
+  }
+  
+  .hero__title {
+    font-size: 2.5rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .number__properties {
+    gap: var(--space-lg);
+  }
+  
+  .gradient__orb1,
+  .gradient__orb2,
+  .gradient__orb3 {
+    opacity: 0.5;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .hero__section {
+    min-height: auto;
+    padding: var(--space-3xl) 0;
+  }
+  
+  .text__div {
+    padding: 0 var(--space-md);
+  }
+
+  .hero__title {
+    font-size: 2rem;
+    margin-bottom: var(--space-lg);
+  }
+  
+  .hero__subtitle {
+    font-size: 1rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .food__image {
+    margin-top: var(--space-xl);
+    width: 90%;
+  }
+
+  .number__properties {
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+  }
+  
+  .stat__item {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  
+  .gradient__orb1 {
+    width: 400px;
+    height: 400px;
+    top: -20%;
+    right: -30%;
+  }
+  
+  .gradient__orb2 {
+    width: 300px;
+    height: 300px;
+    bottom: -15%;
+    left: -20%;
+  }
+  
+  .gradient__orb3 {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .hero__title {
+    font-size: 1.75rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .number__properties__digit {
+    font-size: 2rem;
+  }
+  
+  .number__properties__text {
+    font-size: 0.9rem;
+  }
+}

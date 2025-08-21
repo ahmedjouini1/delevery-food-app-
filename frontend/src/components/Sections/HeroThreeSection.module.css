@@ -1,0 +1,101 @@
+.dishes_section {
+  position: relative;
+  padding: var(--space-3xl) 0;
+  background: white;
+  overflow: hidden;
+}
+
+.section_background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.bg_pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+  background-size: 400px 400px;
+  animation: patternMove 20s ease-in-out infinite;
+}
+
+@keyframes patternMove {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+}
+
+.dishes_container {
+  position: relative;
+  z-index: 1;
+}
+
+.row {
+  padding: 100px 0 50px 0;
+  max-width: 1200px;
+}
+
+.header_div {
+  text-align: center;
+}
+
+.header_div h2 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--primaryitemcolor);
+}
+
+.header_div p {
+  color: var(--textcolor);
+  font-size: 20px;
+}
+
+.row_dish {
+  border-bottom: 1px solid var(--bordercolor);
+}
+
+.dish_content {
+  padding: 0 30px;
+}
+
+.dish_col {
+  padding: 30px 0;
+  border: 1px solid var(--bordercolor);
+}
+
+@media only screen and (max-width: 991px) {
+  .row_dish {
+    border-bottom: none;
+  }
+
+  .dish_col {
+    border: none;
+    border-bottom: 1px solid var(--bordercolor);
+    padding: 30px 0;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .header_div h2 {
+    font-size: 36px;
+  }
+
+  .header_div p {
+    font-size: 16px;
+  }
+}
+.dish_content img {
+  width: 247px;
+  height: 247px;
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  display: block; /* Removes any extra space below the image */
+  margin: 0 auto; /* Centers the image horizontally */
+}
+

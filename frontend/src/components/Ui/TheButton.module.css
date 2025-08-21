@@ -1,0 +1,89 @@
+.button {
+  position: relative;
+  min-width: 160px;
+  border: none;
+  padding: 14px 28px;
+  background: var(--primary-gradient);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  text-transform: none;
+  z-index: 1;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--secondary-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2xl);
+  color: white;
+}
+
+.button:hover::before {
+  opacity: 1;
+}
+
+.button:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: var(--shadow-glow);
+}
+
+/* Button variants */
+.button.secondary {
+  background: transparent;
+  border: 2px solid var(--primary-600);
+  color: var(--primary-600);
+  backdrop-filter: blur(10px);
+}
+
+.button.secondary::before {
+  background: var(--primary-gradient);
+}
+
+.button.secondary:hover {
+  color: white;
+  border-color: transparent;
+}
+
+.button.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.button.glass::before {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.button.glass:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.2);
+}
